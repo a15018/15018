@@ -3,29 +3,23 @@
 
 using namespace std;
 
-int main(){
-    int numero;
+int funcao_calculo(int num){
     int aux =0;
     int multiplicacao = 1;
-
+    int resultado = 0;
     //criacao da lista vazia
     list<int> lista;
-
-    //pedir o numero
-    cout << "me de um numero: ";
-    cin >> numero;
-
-    //verificar se o numero é negativo
-    if(numero <0){
-        while(aux != numero){
+    
+    //verificar se o numero é negativo ou se é o numero 0
+    if(num <0){
+        while(aux != num){
             aux--;
             lista.push_front(aux);        
         }
-    }else if(numero == 0){
+    }else if(num == 0){
         multiplicacao = 0;
-        
     }else{
-        while(aux != numero){
+        while(aux != num){
             aux++;
             lista.push_front(aux);      
         }
@@ -37,7 +31,19 @@ int main(){
     }
 
     //mostrar o resultado
-    cout << multiplicacao << "\n";
+    resultado = multiplicacao;
     
+    return resultado;
+}
+
+int main(){
+    int numero;
+
+    //pedir o numero
+    cout << "me de um numero: ";
+    cin >> numero;
+
+    cout << funcao_calculo(numero)<<"\n";
+
 return 0;
 }
